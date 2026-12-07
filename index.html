@@ -215,6 +215,8 @@
     border-top: 1px solid var(--linha); color: var(--suave); font-size: 12px; position: relative; background: #3B3B3B;
   }
   #statusSync { margin-left: 8px; white-space: nowrap; }
+  #versaoRodape { background: none; border: 0; padding: 0; margin-left: 8px; font-size: 11px; color: var(--suave); opacity: .75; white-space: nowrap; }
+  #versaoRodape:hover { opacity: 1; text-decoration: underline; }
   #statusDrive { margin-left: 8px; white-space: nowrap; font-size: 12px; padding: 0; color: var(--suave); text-decoration: none; }
   #statusDrive.ok { color: var(--verde); }
   #statusDrive.alerta { color: var(--amarelo); text-decoration: underline; }
@@ -311,7 +313,7 @@
 </nav>
 <main id="conteudo"></main>
 <footer>
-  <span id="status"></span><span id="statusSync"></span><button class="link" id="statusDrive" data-drive="agora" hidden></button>
+  <span id="status"></span><span id="statusSync"></span><button class="link" id="statusDrive" data-drive="agora" hidden></button><button id="versaoRodape" title="Sobre o app"></button>
   <span class="espaco"></span>
   <button class="btn-rodape redondo" id="btnSobre" title="Sobre e contribuição">☕</button>
   <button class="btn-rodape redondo" id="btnPrefs" title="Preferências">
@@ -340,7 +342,7 @@
     nome: "Renato Reis Neto",
     cidade: "Rio de Janeiro"
   };
-  var VERSAO = "1.6";
+  var VERSAO = "1.6.1";
 
   // ---------- sincronização (Firebase) ----------
   // Preencha com o firebaseConfig do projeto para ligar a sincronização.
@@ -1044,6 +1046,8 @@
   });
   document.getElementById("statusDrive").onclick = function () { if (tokOk()) driveSincronizar(); else driveLigar(); };
   document.getElementById("btnPrefs").onclick = function () { irPara(aba === "prefs" ? "hoje" : "prefs"); };
+  document.getElementById("versaoRodape").textContent = "v" + VERSAO;
+  document.getElementById("versaoRodape").onclick = function () { irPara("sobre"); };
   document.getElementById("btnSobre").onclick = function () { irPara(aba === "sobre" ? "hoje" : "sobre"); };
 
   var conteudo = document.getElementById("conteudo");
